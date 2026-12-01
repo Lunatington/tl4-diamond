@@ -1,7 +1,7 @@
 #import "../components/formatting.typ": clickable_link, needsCite, todo, needsSpelling
 
-= Definitionen 
-== STS-Kran
+== Definitionen 
+=== STS-Kran
 Ein @sts (auch Quay Crane; dt. Containerbrücke) ist ein schienengebundener Portalkran an der Kaikante eines Containerterminals, der Container zwischen dem Schiff und der Landseite des Terminals umschlägt. Er bildet damit die Schnittstelle zwischen wasserseitigem und landseitigem Transport und ist das zentrale Umschlaggerät der Schiffsabfertigung @steenken2004 @brinkmann2005.
 
 Technisch besteht ein @sts aus einem auf Schienen parallel zum Kai verfahrbaren Portal und einem weit über das Schiff auskragenden Ausleger. Auf ihm fährt eine Laufkatze, die den Container mit einem Spreader aufnimmt, über das Schiff bzw. die Kaifläche bewegt und absetzt. Neben Einkatzbrücken gibt es Zweikatzbrücken (Dual-Trolley-Cranes). Bei ihnen übergibt die Hauptkatze den Container an eine Plattform, von der eine zweite Portalkatze ihn an die landseitigen Transportgeräte weitergibt @steenken2004 @stahlbock2008.
@@ -15,7 +15,7 @@ Am Container Terminal Altenwerder (CTA) der HHLA sind Zweikatz-Containerbrücken
   caption: "Zweikatz STS-Kran am CTA",
 ) <korea-image>
 
-== CMS (Crane Management System)
+=== CMS (Crane Management System)
 Ein @cms ist ein softwarebasiertes Überwachungs- und Diagnosesystem, das Betriebs-, Zustands- und Störungsdaten eines Krans kontinuierlich erfasst, visualisiert und speichert. Es dient dem Kranfahrer und dem technischen Personal als Bedienoberfläche (Human Machine Interface, HMI) mit einem Gesamtüberblick über den Kran. Zu den typischen Funktionen gehören die laufende Aufzeichnung von Statusdaten, die Meldung und Ursachenanalyse von Störungen und Alarmen, die Unterstützung vorbeugender Instandhaltung und die Erfassung von Umschlagdaten @tmeiccms.
 
 Vom @cms abzugrenzen ist die eigentliche Kransteuerung (speicherprogrammierbare Steuerung, SPS), die die Antriebe des Krans regelt. Das @cms greift auf deren Daten zu, steuert den Kran aber nicht selbst. Ebenso abzugrenzen ist das Terminal Operating System (TOS), das die Umschlagaufträge des gesamten Terminals plant. Auf Terminalebene können die @cms der einzelnen Krane zu einem übergeordneten Leitstand zusammengeführt werden @siemenstss.

@@ -1,5 +1,5 @@
 #import "../components/formatting.typ": clickable_link, needsCite, todo, needsSpelling
-= DiaMon3D Einführung
+== DiaMon3D Einführung
 
 DiaMon3D besteht aus drei zentralen Komponenten: dem Remote Crane Management System (RCMS), den Local Crane Management Systemen (LCMS) sowie den Remote Clients. Das RCMS bildet die zentrale Instanz des Systems und wird als virtuelle Maschine auf dem CTA-eigenen Hyperconverged Cluster, dem ``` VTNS-50006-p / 10.22.34.15``` betrieben. Auf diesem Server laufen die Daten aller STS-Kräne zusammen; gleichzeitig beherbergt er die zentrale Datenbank des Systems. Das RCMS wird durch den HHLA-IT-Betrieb verwaltet und stellt den zentralen Kommunikationspunkt der Anwendung dar. [@DiaMon3D-Wiki]
 

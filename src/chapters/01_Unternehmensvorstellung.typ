@@ -1,5 +1,6 @@
 #import "../components/formatting.typ": clickable_link, needsCite, todo, needsSpelling
-= Unternehmensvorstellung
+= Einleitung
+== Unternehmensvorstellung
 Die @hhla ist ein führender europäischer Hafen und Logistikkonzern,
 der als strategische Management Holding agiert. Der Konzern gliedert sich in die
 zwei großen Teilbereiche Hafenlogistik und Immobilien. Der Teilkonzern Hafenlogistik umfasst

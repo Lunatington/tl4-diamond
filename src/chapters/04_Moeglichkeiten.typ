@@ -1,7 +1,5 @@
 #import "../components/formatting.typ": clickable_link, needsCite, todo, needsSpelling
-= Mögliche Lösungsmöglichkeiten
-
-== Microsoft IIS
+== Ursprünglicher Lösungsansatz (Microsoft IIS)
 
 Die Internet Information Services (IIS) sind der Webserver von Microsoft. Microsoft beschreibt IIS als flexiblen, sicheren und verwaltbaren Webserver, mit dem sich Websites, Dienste und Anwendungen im Internet oder in einem Intranet bereitstellen lassen @mslearniistraining. IIS ist kein eigenständiges Produkt, sondern als Serverrolle „Webserver (IIS)“ in Windows Server enthalten und kann auch auf Windows-Clientsystemen als Funktion aktiviert werden @mslearniistraining. Neben der Auslieferung von Webseiten über HTTP und HTTPS unterstützt IIS unter anderem Webanwendungen auf Basis von ASP.NET und PHP sowie die Dateiübertragung per FTP @mslearniisoverview.
 
@@ -11,5 +9,3 @@ IIS ist in der Lage einer Website bzw. einem Rest-API-Endpunkt mehrere URLs zuzu
 
 Im falle der DiaMon3D installation könnte ein zusätzlicher Endpunkt mit Zertifikat verwendet werden, um den DiaMon3D-Server über eine andere URL mit Zertifikat zu erreichen welches die HHLA verwaltet. Dies würde die Installation von DiaMon3D vereinfachen, da die Konfiguration der hosts-Datei und die Anpassung der Verknüpfung zum HostConfigurator entfallen würden. Der Endpunkt könnte über die bestehende Verwaltungsstruktur des Unternehmens verteilt werden, sodass ein physischer Einsatz an den Arbeitsplätzen nicht mehr erforderlich ist.
 
-
-== Zusätzlicher Endpunkt mit Zertifikat ohne Microsoft IIS
