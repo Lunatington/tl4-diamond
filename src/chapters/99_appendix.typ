@@ -17,3 +17,13 @@
   supplement: "Anhang",
   caption: ["DiaMon3D eintrag in der HHLA Wiki"],
 ) <DiaMon3D-Wiki>
+
+#pagebreak()
+
+== DiaMon3DInstallations Anleitung nach der Optimierung
+  #figure(
+  [],
+  kind: "Anhang",
+  supplement: "Anhang",
+  caption: ["DiaMon3D eintrag in der HHLA Wiki"],
+) <Neue-Anleitung>
