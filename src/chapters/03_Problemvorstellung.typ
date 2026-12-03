@@ -13,7 +13,7 @@ Das Kernproblem liegt im Installationsprozess selbst. DiaMon3d lässt sich derze
 Daraus ergibt sich die zentrale Frage dieser Arbeit: Wie kann die Installation von DiaMon3d am CTA so strukturiert und automatisiert werden, dass weder ein Einsatz vor Ort noch manuelle Anpassungen an Konfiguration und Code nötig sind und die Anforderungen an Dokumentation und IT-Betrieb wirtschaftlich erfüllt werden? Ziel ist eine automatische oder zumindest teilautomatische Verteilung der Software über die bestehenden Verwaltungsstrukturen des Betriebs, einschließlich der zugehörigen Dokumentation.
 
 
-=== Aktueller Prozess
+=== Aktueller Prozess <Aktueller-Prozess>
 
 Die Installation von DiaMon3D auf HHLA-Clients erfolgt derzeit als manueller Vor-Ort-Prozess. Hierfür muss zunächst die aktuelle Softwareversion aus dem zentralen Artefakt-Repository heruntergeladen und lokal entpackt werden. Anschließend wird die Installation über das bereitgestellte Installationsprogramm gestartet. Während des Installationsvorgangs müssen verschiedene Parameter manuell ausgewählt beziehungsweise eingegeben werden. Dazu zählen unter anderem der Installationspfad, die Art des zu installierenden Clients sowie die Konfiguration der Datenbankverbindung. [@Alte-Anleitung]
 

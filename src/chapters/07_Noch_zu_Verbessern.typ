@@ -1,21 +1,10 @@
 #import "../components/formatting.typ": clickable_link, needsCite, todo, needsSpelling
-== Zukünftige Verbesserungen
+== Ausblick: Automatisierung der verbleibenden manuellen Schritte
 
-Mit der einrichtung eines neuen endpunktes für die DiaMon3D-Installation wurde die installation von vielen manuellen schritten auf nur noch 2 manuelle Schritte reduziert. Zum einen werden im Assistenten des Installers Zielverzeichnis, Komponenten, Client-Typ und Datenquelle von Hand ausgewählt. Zum anderen muss nach der Installation in der Datei `LH.DiaMon3D.exe.config` der Eintrag `ServerBaseUrl` auf `https://vnts-50006-p.hhla-ad.local:18275/` geändert werden [@Alte-Anleitung]. Diese schritte können sich zukünftig auch automatisieren lassen.
+Zwei Schritte der Client-Installation laufen derzeit noch manuell ab. Zum einen werden im Assistenten des Installers Zielverzeichnis, Komponenten, Client-Typ und Datenquelle von Hand ausgewählt. Zum anderen muss nach der Installation in der Datei `LH.DiaMon3D.exe.config` der Eintrag `ServerBaseUrl` auf `https://vnts-50006-p.hhla-ad.local:18275/` geändert werden [@Neue-Anleitung]. Da beide Schritte auf allen Arbeitsplätzen der Domäne gleich sind, lassen sie sich automatisieren.
 
-Der Installer kann dazu ohne Benutzeroberfläche aufgerufen werden, wobei die Auswahl aus dem Assistenten als Parameter übergeben wird. Bei einem MSI-Paket geschieht das über `msiexec /qn` mit den passenden Eigenschaften @mslearnmsiexec. Die Dialoge deuten allerdings auf ein mit Inno Setup erstelltes Setup hin. Dort übernehmen `/VERYSILENT`, `/DIR`, `/COMPONENTS` und `/TASKS` diese Aufgabe @innosetupcmdline. Ob sich auch Client-Typ und Datenquelle so übergeben lassen, ist mit dem Hersteller zu klären.
+Für die Verteilung bietet sich die Softwareinstallation über Gruppenrichtlinien im Active Directory an. Dabei wird das Installationspaket auf einer Netzwerkfreigabe abgelegt und den Computern über eine Gruppenrichtlinie zugewiesen. Beim nächsten Start installiert der Computer die Software automatisch und für alle Benutzer @mslearngposoftware. Der Assistent wird dabei nicht angezeigt, sodass die bisher manuell gewählten Einstellungen bereits im Paket vorgegeben sein müssen. Die Softwareinstallation per Gruppenrichtlinie ist für Windows-Installer-Pakete (MSI) ausgelegt, welches DiaMon3D ist @mslearngposoftware.
 
-#todo("Kopieren der Configurationsdatei")
+Die Konfigurationsdatei muss nach der Installation nicht mehr von Hand bearbeitet werden. Stattdessen wird eine vorbereitete Datei mit der korrekten `ServerBaseUrl` zentral abgelegt und nach der Installation in das Programmverzeichnis kopiert. Auch das lässt sich über Gruppenrichtlinien umsetzen, denn die Gruppenrichtlinieneinstellungen (Group Policy Preferences) enthalten ein Element zum Kopieren und Ersetzen von Dateien @mslearngpp. 
 
-Die Änderung der Konfigurationsdatei lässt sich mit einem kurzen PowerShell-Skript umsetzen. Da die Datei im XML-Format vorliegt, kann PowerShell sie direkt als XML-Dokument einlesen. Das Skript wählt den Eintrag mit dem Schlüssel `ServerBaseUrl` gezielt aus, ersetzt seinen Wert und speichert die Datei wieder:
-
-```powershell
-$pfad = 'D:\DiaMon3D\DiaMon3D Software\DiaMon3D\Client\LH.DiaMon3D.exe.config'
-[xml]$config = Get-Content -Path $pfad
-$eintrag = $config.SelectSingleNode("//appSettings/add[@key='ServerBaseUrl']")
-$eintrag.value = 'https://vnts-50006-p.hhla-ad.local:18275/'
-$config.Save($pfad)
-```
-
-Anders als bei einer Bearbeitung von Hand wird so nur der vorgesehene Eintrag geändert, und das Ergebnis ist auf jedem Arbeitsplatz gleich. Das Skript kann den Wert nach dem Speichern erneut auslesen und so prüfen, ob die Änderung erfolgreich war. Sollten sich Client-Typ oder Datenquelle nicht als Parameter an den Installer übergeben lassen, können sie auf dieselbe Weise nachträglich gesetzt werden, sofern sie in einer Konfigurationsdatei hinterlegt sind. Installer-Aufruf und Skript können anschließend zu einem Paket zusammengefasst und über die Softwareverteilung des HHLA-AD (Active Directory) verteilt werden.
-
+Mit diesem Vorgehen wäre die Installation vollständig ohne Eingriffe am Arbeitsplatz möglich. Weil alle Vorgaben zentral in den Gruppenrichtlinien liegen, ist zudem jederzeit nachvollziehbar, welche Version und welche Konfiguration auf den Arbeitsplätzen eingesetzt werden.
