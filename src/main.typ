@@ -29,6 +29,7 @@
 #include "chapters/03_Problemvorstellung.typ"
 #include "chapters/04_Moeglichkeiten.typ"
 #include "chapters/05_Probleme_beim_Loesen.typ"
+#include "chapters/06_Lösung per Zertifikat.typ"
 //#include "chapters/C2.typ"
 //#include "chapters/C3.typ"
 //#include "chapters/C4.typ"
